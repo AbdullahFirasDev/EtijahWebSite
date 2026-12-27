@@ -207,8 +207,8 @@ export const en: Dictionary = {
     eyebrow: "About us",
     title: "From Najaf… to your destination",
     paragraphs: [
-      "Etijah Travel & Tourism is a travel and tourism service provider in Najaf, Iraq. We offer airline ticket reservations, visa assistance, travel health insurance, entry approvals, and tourism packages and trips.",
-      "We believe every trip deserves care. That is why we listen to what you need, explain every step, and follow up on your request until you are ready to travel with peace of mind.",
+      "Etijah Travel & Tourism was founded in Najaf in 2014 as one of the first leading companies to offer complete travel solutions inside and outside Iraq. We are more than a travel agency: we are partners in making travel dreams come true, for individuals and organizations alike. Thanks to our strategic location and experience dating back to 2009, we have built a strong reputation and earned the trust of international airlines and local customers.",
+      "Our services include flight and hotel reservations, group and private tours, visa issuance, travel health insurance, and bookings for international sporting events. We also organize conferences and workshops for ministries and universities, and have an accredited training center that prepares professionals to use global distribution systems (GDS - Sabre). At Etijah, we believe that quality service begins with a professional team and ends with a satisfied customer. That is why we are committed to the highest standards of customer service, supported by strong relationships with our international partners and a fully integrated infrastructure.",
     ],
     highlights: ["Our office is in Najaf", "Personal follow-up on your request", "Many travel services in one place"],
     globeLabel: "A globe showing travel routes from Najaf to destinations around the world",
