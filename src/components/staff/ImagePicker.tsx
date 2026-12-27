@@ -7,9 +7,28 @@ import { mediaSrc, type MediaRef } from "@/lib/media";
 import { useToast } from "./Toaster";
 import { Button } from "./ui";
 
+/** Vercel functions refuse request bodies over 4.5 MB, so larger photos are reduced first. */
+const MAX_REQUEST_BYTES = 4 * 1024 * 1024;
+
+async function shrinkPhoto(file: File): Promise<File> {
+  const image = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const scale = Math.min(1, 2400 / Math.max(image.width, image.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+  const ctx = canvas.getContext("2d")!;
+  // JPEG has no transparency: transparent areas become white instead of black.
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  image.close();
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));
+  return blob ? new File([blob], file.name.replace(/\.\w+$/, ".jpg"), { type: "image/jpeg" }) : file;
+}
+
 async function uploadFile(file: File, kind: "photo" | "logo"): Promise<MediaRef> {
   const body = new FormData();
-  body.append("file", file);
+  body.append("file", kind === "photo" && file.size > MAX_REQUEST_BYTES ? await shrinkPhoto(file).catch(() => file) : file);
   body.append("kind", kind);
   const res = await fetch(asset("/api/staff/media"), { method: "POST", body });
   const data = (await res.json().catch(() => ({}))) as { media?: MediaRef; error?: string };

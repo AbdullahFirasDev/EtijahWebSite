@@ -5,10 +5,10 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import type { Dictionary } from "@/content/types";
 
 /** Header, footer and floating WhatsApp around the travel pages (programs, hotels). */
-export function TravelShell({ dict, languageHref, children, floating = true }: { dict: Dictionary; languageHref: string; children: ReactNode; floating?: boolean }) {
+export function TravelShell({ dict, languageHref, children, floating = true, current = "offers" }: { dict: Dictionary; languageHref: string; children: ReactNode; floating?: boolean; current?: "offers" | "achievements" }) {
   return (
     <>
-      <SiteHeader dict={dict} page={{ languageHref, current: "offers" }} />
+      <SiteHeader dict={dict} page={{ languageHref, current }} />
       <main id="main" tabIndex={-1} className="bg-mist">
         {children}
       </main>

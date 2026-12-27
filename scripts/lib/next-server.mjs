@@ -27,8 +27,15 @@ export async function startTestMongo() {
   const dbName = `etijah_test_${Date.now().toString(36)}`;
   const stop = async () => {
     const client = await MongoClient.connect(uri);
-    await client.db(dbName).dropDatabase().catch(() => undefined);
-    await client.close();
+    // Collection by collection: Atlas "read and write" users may not run dropDatabase, and an
+    // empty database disappears by itself. Leftovers must not pile up: they count towards the
+    // cluster's collection limit (500 on free Atlas), which production shares.
+    try {
+      const db = client.db(dbName);
+      for (const { name } of await db.listCollections({}, { nameOnly: true }).toArray()) await db.dropCollection(name);
+    } finally {
+      await client.close();
+    }
   };
   return { uri, dbName, stop };
 }
@@ -63,7 +70,7 @@ export async function startNextServer({ dev = false } = {}) {
     async stop() {
       child.kill();
       await new Promise((r) => setTimeout(r, 800));
-      await mongo.stop().catch(() => undefined);
+      await mongo.stop().catch((error) => console.error(`Could not remove the test database ${mongo.dbName}: ${error.message}`));
     },
   };
 }

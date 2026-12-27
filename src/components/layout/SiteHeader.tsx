@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Mous
 import { Logo } from "@/components/brand/Logo";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { achievementsText } from "@/content/achievements";
 import { site, telUrl, whatsappUrl } from "@/content/site";
 import { localePath, travel } from "@/content/travel";
 import type { Dictionary, NavKey } from "@/content/types";
@@ -18,8 +19,8 @@ const NAV_ORDER: NavKey[] = ["services", "why", "destinations", "process", "abou
 interface SubPage {
   /** Equivalent page in the other language (defaults to the other home page). */
   languageHref?: string;
-  /** Highlights the "Offers" link. */
-  current?: "offers";
+  /** Highlights the link of the current sub-page. */
+  current?: "offers" | "achievements";
 }
 
 /**
@@ -30,6 +31,7 @@ export function SiteHeader({ dict, page }: { dict: Dictionary; page?: SubPage })
   const { nav } = dict;
   const offersLabel = travel[dict.locale].nav.offers;
   const offersHref = localePath(dict.locale, "/programs/");
+  const achievementsHref = localePath(dict.locale, "/achievements/");
   const home = dict.locale === "ar" ? "/" : "/en/";
   const anchor = (key: string) => (page ? asset(`${home}#${key}`) : `#${key}`);
   const languageHref = page?.languageHref ?? nav.language.href;
@@ -180,6 +182,19 @@ export function SiteHeader({ dict, page }: { dict: Dictionary; page?: SubPage })
                 </a>
               </li>
             ))}
+            {/* Narrower desktops have no room for it; the footer and the mobile menu always link there. */}
+            <li className="hidden xl:block">
+              <Link
+                href={achievementsHref}
+                prefetch={false}
+                aria-current={page?.current === "achievements" ? "page" : undefined}
+                className={`relative rounded-full px-2.5 py-2 text-[0.95rem] font-semibold whitespace-nowrap transition-colors xl:px-3 ${
+                  scrolled ? "text-brand-950/80 hover:text-brand-600" : "text-white/80 hover:text-white"
+                } ${page?.current === "achievements" ? "underline decoration-2 underline-offset-8" : ""}`}
+              >
+                {achievementsText[dict.locale].navShort}
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -262,6 +277,20 @@ export function SiteHeader({ dict, page }: { dict: Dictionary; page?: SubPage })
                   </a>
                 </li>
               ))}
+              <li className="border-b border-white/10 motion-safe:animate-[menu-in_0.7s_var(--ease-out-expo)_both]" style={{ animationDelay: `${60 + NAV_ORDER.length * 55}ms` }}>
+                <Link
+                  href={achievementsHref}
+                  prefetch={false}
+                  aria-current={page?.current === "achievements" ? "page" : undefined}
+                  onClick={() => close(false)}
+                  className="flex items-baseline justify-between gap-4 py-4 text-[1.75rem] font-extrabold text-white transition-colors hover:text-accent-300"
+                >
+                  {achievementsText[dict.locale].nav}
+                  <span aria-hidden="true" className="num text-sm font-semibold text-white/40">
+                    {formatIndex(NAV_ORDER.length + 1, dict.locale)}
+                  </span>
+                </Link>
+              </li>
             </ol>
           </nav>
 

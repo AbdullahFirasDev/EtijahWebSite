@@ -23,6 +23,7 @@ const ENTITIES: Record<string, string> = {
   settings: "إعدادات",
   destination: "وجهة",
   service: "خدمة",
+  achievement: "إنجاز أو شهادة",
   media: "صورة",
   report: "تقرير",
 };

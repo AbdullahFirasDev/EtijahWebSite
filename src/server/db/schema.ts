@@ -14,6 +14,7 @@ export const COLLECTIONS = [
   "destinations",
   "services",
   "tours",
+  "achievements",
   "hotels",
   "programs",
   "departures",
@@ -58,6 +59,7 @@ export const INDEXES: Partial<Record<CollectionName, IndexDef[]>> = {
   destinations: [[{ slug: 1 }, unique("slug_unique")], [{ country_code: 1, name_ar: 1 }, named("country")]],
   services: [[{ sort: 1 }, named("sort")]],
   tours: [[{ active: 1, country_code: 1, name_ar: 1 }, named("country")]],
+  achievements: [[{ published: 1, year_to: -1 }, named("published")], [{ featured: 1 }, named("featured")]],
   hotels: [
     [{ slug: 1 }, unique("slug_unique")],
     [{ destination_id: 1 }, named("destination")],

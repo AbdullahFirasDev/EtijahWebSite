@@ -49,6 +49,9 @@ media            {_id:uuid, original_name, width, height, widths[], blur, bytes,
 destinations     {_id:int, slug↑, country_code, name_ar, name_en, kind (city|area), airport_code (IATA), ref (reference slug
                   from src/data/destinations.ts when imported), summary_*, cover_media_id, active}
 services         {_id:int, icon, name_ar, name_en, sort, active}
+achievements     {_id:int, kind:"award"|"appreciation"|"accreditation"|"participation", title_*, issuer_*, description_*,
+                  year_from, year_to, consecutive, partner_logo (src/content/partners.ts), logo_media_id, media[],
+                  published, featured (at most one: shown on the home page)}
 hotels           {_id:int, slug↑, destination_id→destinations, country_code (denormalised), name_*, stars, category_*,
                   website_url, maps_url, address_*, description_*, amenities[], contact{phone,email,person}, internal_notes,
                   media[], room_types[{id, name_ar, name_en, max_pax, notes}],

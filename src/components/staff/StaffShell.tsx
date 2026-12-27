@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Award,
   BadgePercent,
   BedDouble,
   Binoculars,
@@ -87,6 +88,7 @@ export function StaffShell({ user, badges, children }: { user: { name: string; r
           { href: "/staff/hotels/", label: "مكتبة الفنادق", icon: <BedDouble className={ic} />, permission: "hotels.view", keywords: "فندق أسعار غرف" },
           { href: "/staff/services/", label: "الخدمات", icon: <ListChecks className={ic} />, permission: "programs.view" },
           { href: "/staff/tours/", label: "الجولات المسجلة", icon: <Binoculars className={ic} />, permission: "programs.view", keywords: "جولة رحلة يومية tour excursion" },
+          { href: "/staff/achievements/", label: "الإنجازات والشهادات", icon: <Award className={ic} />, permission: "achievements.edit", keywords: "جائزة شهادة تقدير مشاركة award" },
           { href: "/staff/requests/", label: "طلبات المسافرين", icon: <Inbox className={ic} />, permission: "leads.view", badge: badges.leads, keywords: "حجز طلب" },
         ],
       },

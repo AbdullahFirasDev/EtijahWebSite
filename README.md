@@ -91,6 +91,10 @@ per-instance cache in `/tmp` and are regenerated on demand.
 - The wizard uses them to save time: choose the country, then the cities in visiting order (or search all countries); nights follow days; **«اقتراح الذهاب والعودة»** fills the outbound and return flights from the departure airport to the destinations' airports; **«تعبئة الأيام»** creates the remaining itinerary days with editable titles from the chosen cities; the hotel picker starts with hotels of the program's cities.
 - `npm run test:geo` checks the reference data (unique slugs and codes, Arabic names, every destination airport present).
 
+### Achievements
+
+Awards and certificates are managed at `/staff/achievements/` (`achievements.edit`: admin, tourism manager, content) and published on `/achievements/` and `/en/achievements/`, grouped by kind. The star marks the one achievement shown on the home page; starring another replaces it. `npm run test:achievements` covers the whole flow.
+
 ### Commissions
 
 Two independent, versioned rule sets per airline: what **Etijah** receives from the airline (commission / none / net fare; percent of base or total fare, fixed amount, or another basis) and what each **B2B company** receives. A rate is never edited in place: a new version starts on a date and the previous one is closed the day before; overlaps are refused. Each ticket record copies the rules it used, so history never changes. Reports group totals per airline and company **per currency**.

@@ -2,6 +2,7 @@ import { ArrowUp, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { achievementsText } from "@/content/achievements";
 import { site, telAltUrl, telUrl, whatsappUrl } from "@/content/site";
 import { localePath, travel } from "@/content/travel";
 import type { Dictionary, NavKey } from "@/content/types";
@@ -51,6 +52,11 @@ export function SiteFooter({ dict, page }: { dict: Dictionary; page?: boolean })
             <li>
               <a href={asset(localePath(dict.locale, "/programs/"))} className={`font-bold ${linkClass}`}>
                 {travel[dict.locale].nav.programs}
+              </a>
+            </li>
+            <li>
+              <a href={asset(localePath(dict.locale, "/achievements/"))} className={`font-bold ${linkClass}`}>
+                {achievementsText[dict.locale].nav}
               </a>
             </li>
             {NAV_ORDER.map((key) => (

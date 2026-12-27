@@ -14,10 +14,10 @@ export const ROLE_LABELS: Record<Role, string> = {
 
 export const ROLE_HINTS: Record<Role, string> = {
   admin: "صلاحيات كاملة، بما فيها المستخدمون والإعدادات والحذف.",
-  tourism_manager: "الفنادق وأسعارها، الوجهات، الجولات المسجلة، البرامج والكروبات وأسعارها ونشرها، وطلبات المسافرين.",
+  tourism_manager: "الفنادق وأسعارها، الوجهات، الجولات المسجلة، البرامج والكروبات وأسعارها ونشرها، والإنجازات والشهادات، وطلبات المسافرين.",
   sales: "طلبات المسافرين، الشركات وحساباتها، وعروض الأسعار. يطّلع على الفنادق والبرامج دون تعديلها.",
   accountant: "شركات الطيران، عمولات الشركات وعمولات الاتجاه، سجلات الإصدار والتسديد، والتقارير المالية.",
-  content: "صور ونصوص البرامج والوجهات والخدمات ونشرها، دون تعديل الأسعار.",
+  content: "صور ونصوص البرامج والوجهات والخدمات ونشرها، والإنجازات والشهادات، دون تعديل الأسعار.",
 };
 
 export const PERMISSIONS = [
@@ -32,6 +32,7 @@ export const PERMISSIONS = [
   "destinations.edit",
   "services.edit",
   "tours.edit",
+  "achievements.edit",
   "media.upload",
   // Hotels library
   "hotels.view",
@@ -74,6 +75,7 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     "destinations.edit",
     "services.edit",
     "tours.edit",
+    "achievements.edit",
     "media.upload",
     "hotels.view",
     "hotels.edit",
@@ -109,7 +111,7 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     "tickets.manage",
     "reports.finance",
   ],
-  content: ["portal.view", "programs.view", "programs.edit", "programs.publish", "destinations.edit", "services.edit", "media.upload", "hotels.view", "leads.view"],
+  content: ["portal.view", "programs.view", "programs.edit", "programs.publish", "destinations.edit", "services.edit", "achievements.edit", "media.upload", "hotels.view", "leads.view"],
 };
 
 export function can(role: Role | null | undefined, permission: Permission): boolean {

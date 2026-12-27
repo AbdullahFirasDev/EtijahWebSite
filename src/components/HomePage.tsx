@@ -5,6 +5,7 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Destinations } from "@/components/sections/Destinations";
+import { FeaturedAchievement } from "@/components/sections/FeaturedAchievement";
 import { FeaturedPrograms } from "@/components/sections/FeaturedPrograms";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
@@ -25,6 +26,7 @@ export function HomePage({ dict }: { dict: Dictionary }) {
       <main id="main" tabIndex={-1}>
         <Hero dict={dict} />
         <SabreAgent dict={dict} />
+        <FeaturedAchievement locale={dict.locale} />
         <Services dict={dict} />
         <WhyEtijah dict={dict} />
         <Partners dict={dict} />

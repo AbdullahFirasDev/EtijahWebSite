@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
   try {
     add("/programs/", now, 0.9);
+    add("/achievements/", now, 0.6);
     for (const p of await publicProgramSlugs()) add(`/programs/${p.slug}/`, new Date(p.updated_at), 0.8);
     for (const h of await publicHotelSlugs()) add(`/hotels/${h.slug}/`, new Date(h.updated_at), 0.5);
   } catch (error) {
