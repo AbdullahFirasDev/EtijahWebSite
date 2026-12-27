@@ -45,6 +45,14 @@ export const ar: Dictionary = {
     locationValue: "النجف الأشرف",
     scroll: "اكتشف خدماتنا",
   },
+  sabre: {
+    eyebrow: "وكالة حصرية",
+    title: "الوكيل الحصري لنظام Sabre GDS في الفرات الأوسط",
+    lead: "شركة الاتجاه هي الوكيل الحصري في الفرات الأوسط لنظام Sabre، أحد أنظمة الحجز العالمية التي تعتمد عليها وكالات السفر في حجوزات الطيران والفنادق.",
+    logoAlt: "شعار Sabre",
+    action: "استفسر عن نظام Sabre",
+    whatsappText: "مرحباً، أرغب بالاستفسار عن نظام Sabre GDS.",
+  },
   services: {
     eyebrow: "خدماتنا",
     title: "كل ما تحتاجه لرحلتك، في مكان واحد",
@@ -303,7 +311,6 @@ export const ar: Dictionary = {
     contactTitle: "تواصل معنا",
     rights: "جميع الحقوق محفوظة.",
     backToTop: "العودة إلى الأعلى",
-    photoCredit: "الصور من Unsplash",
   },
   floating: {
     label: "تواصل معنا عبر واتساب",

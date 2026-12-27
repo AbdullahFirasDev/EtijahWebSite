@@ -37,6 +37,14 @@ export interface Dictionary {
     locationValue: string;
     scroll: string;
   };
+  sabre: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    logoAlt: string;
+    action: string;
+    whatsappText: string;
+  };
   services: {
     eyebrow: string;
     title: string;
@@ -164,7 +172,6 @@ export interface Dictionary {
     contactTitle: string;
     rights: string;
     backToTop: string;
-    photoCredit: string;
   };
   floating: {
     label: string;

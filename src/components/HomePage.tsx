@@ -10,6 +10,7 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
 import { Partners } from "@/components/sections/Partners";
 import { Process } from "@/components/sections/Process";
+import { SabreAgent } from "@/components/sections/SabreAgent";
 import { Services } from "@/components/sections/Services";
 import { WhyEtijah } from "@/components/sections/WhyEtijah";
 import type { Dictionary } from "@/content/types";
@@ -23,6 +24,7 @@ export function HomePage({ dict }: { dict: Dictionary }) {
       <SiteHeader dict={dict} />
       <main id="main" tabIndex={-1}>
         <Hero dict={dict} />
+        <SabreAgent dict={dict} />
         <Services dict={dict} />
         <WhyEtijah dict={dict} />
         <Partners dict={dict} />

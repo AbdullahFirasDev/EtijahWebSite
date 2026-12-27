@@ -165,5 +165,5 @@ Source files live in `assets/`; generated files are committed.
 - **Domain:** `etijah.net` is registered (GoDaddy, renews 2027-10) but its nameservers don't answer. Once the site is live, set `NEXT_PUBLIC_SITE_URL`.
 - **Name order:** the brief says «الاتجاه للسياحة والسفر», while the logo and the Google Maps listing say «للسفر والسياحة». The logo lockup follows the logo; site copy follows the brief.
 - **Street name:** please confirm the Arabic spelling «شارع الغدير كرامة» (`site.address.streetAr`).
-- **Photography:** destination and hero photos are from Unsplash (free licence, credited in the footer). Program and hotel photos are uploaded by staff; use photos you have the rights to.
+- **Photography:** destination and hero photos are from Unsplash (free licence, no credit required). Program and hotel photos are uploaded by staff; use photos you have the rights to.
 - **Logo source:** the website symbol was vectorised from the supplied logo (`assets/brand/`). If an original vector file (AI/SVG/PDF) exists, replace `src/components/brand/etijah-mark.ts` with its paths and rerun `npm run icons && npm run og`.

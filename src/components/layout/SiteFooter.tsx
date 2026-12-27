@@ -134,10 +134,6 @@ export function SiteFooter({ dict, page }: { dict: Dictionary; page?: boolean })
             © <span className="num">{year}</span> {dict.brand.name}. {footer.rights}
           </p>
           <div className="flex items-center gap-6">
-            <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
-              {footer.photoCredit}
-              <span className="sr-only">{dict.general.opensInNewTab}</span>
-            </a>
             <a href="#top" className="group inline-flex items-center gap-2 font-semibold text-white/80 transition-colors hover:text-white">
               {footer.backToTop}
               <span className="grid size-8 place-items-center rounded-full border border-white/20 transition-colors group-hover:border-accent-400 group-hover:bg-accent-500 group-hover:text-brand-950">

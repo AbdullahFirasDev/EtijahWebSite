@@ -45,6 +45,14 @@ export const en: Dictionary = {
     locationValue: "Najaf, Iraq",
     scroll: "Explore our services",
   },
+  sabre: {
+    eyebrow: "Exclusive agent",
+    title: "The exclusive Sabre GDS agent in the Middle Euphrates",
+    lead: "Etijah is the exclusive agent in Iraq's Middle Euphrates region for Sabre, one of the global distribution systems travel agencies rely on to book flights and hotels.",
+    logoAlt: "Sabre logo",
+    action: "Ask about Sabre",
+    whatsappText: "Hello, I would like to ask about the Sabre GDS.",
+  },
   services: {
     eyebrow: "Our services",
     title: "Everything your trip needs, in one place",
@@ -303,7 +311,6 @@ export const en: Dictionary = {
     contactTitle: "Contact",
     rights: "All rights reserved.",
     backToTop: "Back to top",
-    photoCredit: "Photography via Unsplash",
   },
   floating: {
     label: "Contact us on WhatsApp",
